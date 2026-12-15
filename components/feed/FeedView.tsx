@@ -74,7 +74,9 @@ export default function FeedView({ active, counts, total, children }: FeedViewPr
       <nav aria-label="Filter by category">
         <ul className="flex flex-wrap gap-2">
           <Chip href="/feed" label="All" count={total} isActive={active === null} />
-          {FEED_CATEGORIES.map((category) => (
+          {/* Hide categories with no items (e.g. a source that's down or excluded).
+              The active one stays so a direct ?category= link still shows its state. */}
+          {FEED_CATEGORIES.filter((c) => counts[c] > 0 || c === active).map((category) => (
             <Chip
               key={category}
               href={`/feed?category=${category}`}
