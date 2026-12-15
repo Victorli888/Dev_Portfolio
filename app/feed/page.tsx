@@ -1,7 +1,7 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FeedContent from '@/components/feed/FeedContent';
+import { getFeedItems } from '@/lib/feed';
 
 export const metadata: Metadata = {
   title: 'Engineering Feed · Victor Li',
@@ -14,14 +14,25 @@ export const metadata: Metadata = {
   },
 };
 
+// 3 hours (ISR via route segment config; cacheComponents is off). Must stay a
+// literal: Next reads it statically. The page must not read searchParams, or
+// it becomes dynamic and every view re-fetches every source.
+export const revalidate = 10800;
+
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
 
-export default function FeedPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+export default async function FeedPage() {
+  const items = await getFeedItems();
+
+  // Every source failing yields []. During background revalidation, throwing
+  // makes ISR keep serving the last good render (and retry on the next
+  // request) instead of caching an empty page for 3h. At build time there is
+  // no previous render, so let the empty state through.
+  if (items.length === 0 && process.env.NEXT_PHASE !== 'phase-production-build') {
+    throw new Error('feed empty; keeping last good render');
+  }
+
   return (
     <main className="w-full max-w-[1600px] mx-auto py-16">
       <div className="px-4 sm:px-6 lg:px-[10%]">
@@ -58,11 +69,7 @@ export default function FeedPage({
             </a>
           </header>
 
-          <Suspense
-            fallback={<p className="font-sans text-sm text-ink-muted">Loading the feed…</p>}
-          >
-            <FeedContent searchParams={searchParams} />
-          </Suspense>
+          <FeedContent items={items} />
         </div>
       </div>
     </main>

@@ -25,7 +25,7 @@ function FeedEntry({ item, now }: { item: FeedItem; now: Date }) {
   const validDate = !Number.isNaN(published.getTime());
 
   return (
-    <li className="py-5">
+    <li className="py-5" data-feed-category={item.category}>
       <article>
         <h3 className="font-display text-lg font-semibold leading-snug text-ink break-words">
           <a
@@ -72,7 +72,12 @@ export default function FeedList({ items, now }: FeedListProps) {
   return (
     <div className="space-y-10">
       {groups.map((group) => (
-        <section key={group.key} aria-labelledby={`day-${group.key}`}>
+        <section
+          key={group.key}
+          aria-labelledby={`day-${group.key}`}
+          data-feed-day=""
+          data-feed-categories={[...new Set(group.items.map((item) => item.category))].join(' ')}
+        >
           <h2
             id={`day-${group.key}`}
             className="font-sans text-xs font-semibold uppercase tracking-widest text-ink-muted border-b border-border pb-2"
