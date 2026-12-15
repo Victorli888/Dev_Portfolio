@@ -16,6 +16,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  // Makes relative metadata URLs (e.g. the /feed.xml RSS alternate) absolute.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dev-portfolio-psi-flame.vercel.app"),
   title: "Victor Li",
   description: "Software engineer portfolio — professional, personal, and volunteer work.",
 };
