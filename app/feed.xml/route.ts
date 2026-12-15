@@ -8,7 +8,7 @@ export const revalidate = 10800;
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dev-portfolio-psi-flame.vercel.app').replace(/\/+$/, '');
 
 // Characters that are illegal in XML 1.0 even when escaped.
-const INVALID_XML_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
+const INVALID_XML_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
 
 function escapeXml(value: string): string {
   return value
