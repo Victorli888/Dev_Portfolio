@@ -36,6 +36,15 @@ function renderItem(item: FeedItem): string {
 
 export async function GET() {
   const items = await getFeedItems();
+
+  // Every source failed. At build time, emit a valid empty channel so the build
+  // passes. During ISR regeneration, throw instead: Next keeps serving the last
+  // good copy and retries on the next request, rather than caching an empty
+  // feed for 3 hours. (`next build` sets NEXT_PHASE before prerendering.)
+  if (items.length === 0 && process.env.NEXT_PHASE !== 'phase-production-build') {
+    throw new Error('[feed] every source failed; keeping the previously cached /feed.xml');
+  }
+
   const lastBuild = items[0]?.publishedAt ?? new Date().toISOString();
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
