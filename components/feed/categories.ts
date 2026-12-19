@@ -7,7 +7,6 @@ export const FEED_CATEGORIES: readonly FeedCategory[] = [
   'stack',
   'news',
   'video',
-  'reddit',
 ];
 
 export const CATEGORY_LABELS: Record<FeedCategory, string> = {
@@ -16,7 +15,6 @@ export const CATEGORY_LABELS: Record<FeedCategory, string> = {
   stack: 'Stack',
   news: 'News',
   video: 'Video',
-  reddit: 'Reddit',
 };
 
 export function isFeedCategory(value: unknown): value is FeedCategory {
