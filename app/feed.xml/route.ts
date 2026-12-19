@@ -1,11 +1,10 @@
 import { getFeedItems, type FeedItem } from '@/lib/feed';
+import { SITE_URL } from '@/lib/site';
 
 // Prerendered at build time, then regenerated in the background at most every
 // 3 hours (ISR via route segment config; cacheComponents is off). Must stay a
 // literal: Next statically analyzes it.
 export const revalidate = 10800;
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dev-portfolio-psi-flame.vercel.app').replace(/\/+$/, '');
 
 // Characters that are illegal in XML 1.0 even when escaped.
 const INVALID_XML_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
