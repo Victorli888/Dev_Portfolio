@@ -53,16 +53,4 @@ export const FEED_SOURCES: FeedSource[] = [
   { name: 'ArjanCodes', url: yt('UCVhQ2NnY5Rskt6UjCUkJ_DA'), category: 'video' },
   { name: 'Fireship', url: yt('UCsBjURrPoezykLs9EqgamOA'), category: 'video' },
   { name: 'Anthropic', url: yt('UCrDwWp7EBBv4NwvScIpBDOA'), category: 'video' },
-
-  // reddit: DISABLED. On 2026-12-14 every https://www.reddit.com/r/<sub>/top/.rss?t=week
-  // request answered HTTP 404 with an Atom "Not Found" stub (or 429) and
-  // x-ratelimit-remaining: 0, with both a descriptive and a browser User-Agent;
-  // old.reddit.com redirects to login. Unauthenticated RSS is blocked. Re-enable
-  // these if that changes:
-  // { name: 'r/ExperiencedDevs', url: 'https://www.reddit.com/r/ExperiencedDevs/top/.rss?t=week', category: 'reddit' },
-  // { name: 'r/softwarearchitecture', url: 'https://www.reddit.com/r/softwarearchitecture/top/.rss?t=week', category: 'reddit' },
-  // { name: 'r/programming', url: 'https://www.reddit.com/r/programming/top/.rss?t=week', category: 'reddit' },
-  // { name: 'r/PHP', url: 'https://www.reddit.com/r/PHP/top/.rss?t=week', category: 'reddit' },
-  // { name: 'r/symfony', url: 'https://www.reddit.com/r/symfony/top/.rss?t=week', category: 'reddit' },
-  // { name: 'r/ClaudeAI', url: 'https://www.reddit.com/r/ClaudeAI/top/.rss?t=week', category: 'reddit' },
 ];

@@ -1,4 +1,4 @@
-export type FeedCategory = 'craft' | 'ai' | 'stack' | 'news' | 'video' | 'reddit';
+export type FeedCategory = 'craft' | 'ai' | 'stack' | 'news' | 'video';
 
 export type FeedItem = {
   id: string;          // stable: normalized URL

@@ -6,7 +6,7 @@ import { getFeedItems } from '@/lib/feed';
 export const metadata: Metadata = {
   title: 'Engineering Feed · Victor Li',
   description:
-    'What I read to stay sharp: engineering craft, AI, the stack, industry news, talks, and threads.',
+    'What I read to stay sharp: engineering craft, AI, the stack, industry news, and talks.',
   alternates: {
     types: {
       'application/rss+xml': [{ url: '/feed.xml', title: 'Victor Li — Engineering Feed' }],
@@ -48,7 +48,7 @@ export default async function FeedPage() {
               Engineering Feed<span className="text-brand">.</span>
             </h1>
             <p className="font-sans text-base text-ink-muted">
-              What I read to stay sharp: craft, AI, tooling, news, talks, and threads from the last
+              What I read to stay sharp: craft, AI, tooling, news, and talks from the last
               30 days.
             </p>
             <a
