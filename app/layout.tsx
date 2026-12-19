@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -17,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   // Makes relative metadata URLs (e.g. the /feed.xml RSS alternate) absolute.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dev-portfolio-psi-flame.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Victor Li",
   description: "Software engineer portfolio — professional, personal, and volunteer work.",
 };
