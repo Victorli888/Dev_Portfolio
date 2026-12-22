@@ -14,10 +14,11 @@ export const metadata: Metadata = {
   },
 };
 
-// 3 hours (ISR via route segment config; cacheComponents is off). Must stay a
-// literal: Next reads it statically. The page must not read searchParams, or
-// it becomes dynamic and every view re-fetches every source.
-export const revalidate = 10800;
+// Regenerated at most every hour (ISR via route segment config; cacheComponents
+// is off). Must stay a literal: Next reads it statically. The page must not
+// read searchParams, or it becomes dynamic and every view re-fetches every
+// source.
+export const revalidate = 3600;
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
@@ -27,7 +28,7 @@ export default async function FeedPage() {
 
   // Every source failing yields []. During background revalidation, throwing
   // makes ISR keep serving the last good render (and retry on the next
-  // request) instead of caching an empty page for 3h. At build time there is
+  // request) instead of caching an empty page for 1 hour. At build time there is
   // no previous render, so let the empty state through.
   if (items.length === 0 && process.env.NEXT_PHASE !== 'phase-production-build') {
     throw new Error('feed empty; keeping last good render');
