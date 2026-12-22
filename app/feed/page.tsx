@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 };
 
 // Regenerated at most every hour (ISR via route segment config; cacheComponents
-// is off). Must stay a literal: Next reads it statically. The page must not read searchParams, or
-// it becomes dynamic and every view re-fetches every source.
+// is off). Must stay a literal: Next reads it statically. The page must not
+// read searchParams, or it becomes dynamic and every view re-fetches every
+// source.
 export const revalidate = 3600;
 
 const focusRing =
