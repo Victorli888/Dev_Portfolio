@@ -2,9 +2,9 @@ import { getFeedItems, type FeedItem } from '@/lib/feed';
 import { SITE_URL } from '@/lib/site';
 
 // Prerendered at build time, then regenerated in the background at most every
-// 3 hours (ISR via route segment config; cacheComponents is off). Must stay a
+// hour (ISR via route segment config; cacheComponents is off). Must stay a
 // literal: Next statically analyzes it.
-export const revalidate = 10800;
+export const revalidate = 3600;
 
 // Characters that are illegal in XML 1.0 even when escaped.
 const INVALID_XML_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
@@ -39,7 +39,7 @@ export async function GET() {
   // Every source failed. At build time, emit a valid empty channel so the build
   // passes. During ISR regeneration, throw instead: Next keeps serving the last
   // good copy and retries on the next request, rather than caching an empty
-  // feed for 3 hours. (`next build` sets NEXT_PHASE before prerendering.)
+  // feed for 1 hour. (`next build` sets NEXT_PHASE before prerendering.)
   if (items.length === 0 && process.env.NEXT_PHASE !== 'phase-production-build') {
     throw new Error('[feed] every source failed; keeping the previously cached /feed.xml');
   }
@@ -55,7 +55,7 @@ export async function GET() {
     <description>Software craft, AI tooling, the PHP/Symfony stack and engineering news, aggregated from the sources I follow.</description>
     <language>en</language>
     <lastBuildDate>${new Date(lastBuild).toUTCString()}</lastBuildDate>
-    <ttl>180</ttl>
+    <ttl>60</ttl>
 ${items.map(renderItem).join('\n')}
   </channel>
 </rss>
