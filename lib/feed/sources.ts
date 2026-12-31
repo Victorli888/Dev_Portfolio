@@ -17,10 +17,9 @@ export const FEED_SOURCES: FeedSource[] = [
   { name: 'Tidy First? (Kent Beck)', url: 'https://tidyfirst.substack.com/feed', category: 'craft' },
   { name: 'Refactoring (Luca Rossi)', url: 'https://refactoring.fm/feed', category: 'craft' },
   { name: 'ByteByteGo', url: 'https://blog.bytebytego.com/feed', category: 'craft' },
-  { name: 'Charity Majors', url: 'https://charity.wtf/feed/', category: 'craft' },
-  { name: 'Julia Evans', url: 'https://jvns.ca/atom.xml', category: 'craft' },
   { name: 'InfoQ', url: 'https://feed.infoq.com/', category: 'craft' },
   { name: 'Stripe Engineering', url: 'https://stripe.com/blog/feed.rss', category: 'craft' },
+  { name: 'A Life Engineered', url: 'https://alifeengineered.substack.com/feed', category: 'craft' },
 
   // ai
   { name: 'Simon Willison', url: 'https://simonwillison.net/atom/everything/', category: 'ai' },
@@ -31,25 +30,19 @@ export const FEED_SOURCES: FeedSource[] = [
   // stack
   { name: 'Symfony Blog', url: 'https://feeds.feedburner.com/symfony/blog', category: 'stack' },
   { name: 'API Platform releases', url: 'https://github.com/api-platform/core/releases.atom', category: 'stack' },
-  { name: 'PHP.Watch', url: 'https://php.watch/feed/news.xml', category: 'stack' },
   { name: 'stitcher.io', url: 'https://stitcher.io/rss', category: 'stack' },
-  { name: 'Matthias Noback', url: 'https://matthiasnoback.nl/index.xml', category: 'stack' },
   { name: 'PhpStorm Blog', url: 'https://blog.jetbrains.com/phpstorm/feed/', category: 'stack' },
 
   // news
   { name: 'Hacker News (best)', url: 'https://hnrss.org/best', category: 'news' },
   { name: 'Lobsters', url: 'https://lobste.rs/rss', category: 'news' },
-  { name: 'Changelog News', url: 'https://changelog.com/news/feed', category: 'news' },
   { name: 'TLDR Tech', url: 'https://tldr.tech/api/rss/tech', category: 'news' },
   { name: 'GitHub Blog', url: 'https://github.blog/feed/', category: 'news' },
 
   // video (channel IDs taken from each channel page's own externalId)
   { name: 'Modern Software Engineering', url: yt('UCCfqyGl3nq_V0bo64CjZh8g'), category: 'video' },
-  { name: 'Hussein Nasser', url: yt('UC_ML5xP23TOWKUcc-oAE_Eg'), category: 'video' },
   { name: 'ByteByteGo (YouTube)', url: yt('UCZgt6AzoyjslHTC9dz0UoTw'), category: 'video' },
   { name: 'GOTO Conferences', url: yt('UCs_tLP3AiwYKwdUHpltJPuA'), category: 'video' },
-  { name: 'SymfonyCasts', url: yt('UClZfXDJYYRqGV60HQeEk46g'), category: 'video' },
-  { name: 'CodeAesthetic', url: yt('UCaSCt8s_4nfkRglWCvNSDrg'), category: 'video' },
   { name: 'ArjanCodes', url: yt('UCVhQ2NnY5Rskt6UjCUkJ_DA'), category: 'video' },
   { name: 'Fireship', url: yt('UCsBjURrPoezykLs9EqgamOA'), category: 'video' },
   { name: 'Anthropic', url: yt('UCrDwWp7EBBv4NwvScIpBDOA'), category: 'video' },
